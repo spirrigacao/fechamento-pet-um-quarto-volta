@@ -406,6 +406,21 @@
       background: var(--badge-bg);
     }
 
+    .mobile-slide-select {
+      display: none;
+      height: 34px;
+      max-width: 175px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--panel-strong);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
     /* Stage */
     .stage {
       grid-area: stage;
@@ -1213,6 +1228,14 @@
         display: inline-flex;
       }
 
+      .mobile-slide-select {
+        display: inline-block;
+      }
+
+      .section-pill {
+        display: none;
+      }
+
       .stage {
         padding: 18px 16px;
         align-items: flex-start;
@@ -1302,6 +1325,7 @@
           </svg>
         </button>
         <span class="section-pill" id="topbarKicker">PATENTE DEPOSITADA — INPI</span>
+        <select class="mobile-slide-select" id="mobileSlideSelect" aria-label="Trocar página"></select>
       </div>
 
       <div class="topbar-right">
@@ -1798,6 +1822,7 @@
     const btnNext = document.getElementById('btnNext');
     const sidebar = document.getElementById('sidebar');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileSlideSelect = document.getElementById('mobileSlideSelect');
 
     let currentSlide = 0;
     let viewerInitialized = false;
@@ -1817,6 +1842,13 @@
         sidebar.classList.remove('open');
       });
       slideListEl.appendChild(btn);
+
+      if (mobileSlideSelect) {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}. ${slide.dataset.title || 'Slide ' + (idx + 1)}`;
+        mobileSlideSelect.appendChild(opt);
+      }
     });
 
     const navButtons = Array.from(slideListEl.querySelectorAll('.slide-nav-btn'));
@@ -1830,6 +1862,7 @@
 
       const activeSlide = slides[target];
       topbarKicker.textContent = activeSlide.dataset.kicker || '';
+      if (mobileSlideSelect) mobileSlideSelect.value = String(target);
       slideCounter.textContent = `${target + 1} / ${slides.length}`;
       progressFill.style.width = `${((target + 1) / slides.length) * 100}%`;
 
@@ -1864,6 +1897,12 @@
     mobileMenuBtn.addEventListener('click', () => {
       sidebar.classList.toggle('open');
     });
+
+    if (mobileSlideSelect) {
+      mobileSlideSelect.addEventListener('change', (e) => {
+        goToSlide(Number(e.target.value));
+      });
+    }
 
     document.querySelectorAll('[data-theme-set]').forEach((btn) => {
       btn.addEventListener('click', () => {
