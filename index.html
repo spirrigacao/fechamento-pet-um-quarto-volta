@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="pet-teal">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sistema Híbrido 1/4 de Volta — Apresentação Comercial &amp; Modelo 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & THEMES
+       ========================================================================== */
+    :root,
+    [data-theme="pet-teal"] {
+      --bg-gradient: linear-gradient(135deg, #071318 0%, #0d2f36 52%, #115e59 100%);
+      --bg-solid: #071318;
+      --sidebar-bg: rgba(7, 19, 24, 0.82);
+      --panel-bg: rgba(10, 30, 36, 0.72);
+      --panel-strong: rgba(10, 30, 36, 0.92);
+      --card-bg: linear-gradient(145deg, rgba(17, 50, 58, 0.62) 0%, rgba(7, 19, 24, 0.84) 100%);
+      --card-highlight-bg: linear-gradient(145deg, rgba(20, 184, 166, 0.16) 0%, rgba(13, 47, 54, 0.86) 100%);
+      --border-subtle: rgba(45, 212, 191, 0.16);
+      --border-glow: rgba(45, 212, 191, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-bright: #2dd4bf;
+      --accent-contrast: #042f2e;
+      --accent-glow: rgba(20, 184, 166, 0.35);
+      --badge-bg: rgba(20, 184, 166, 0.12);
+      --stage-3d-bg: radial-gradient(circle at 50% 42%, #133b42 0%, #07151a 72%, #040c10 100%);
+      --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+      --font-title: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    [data-theme="cyber-dark"] {
+      --bg-gradient: linear-gradient(135deg, #030712 0%, #090d16 55%, #111827 100%);
+      --bg-solid: #030712;
+      --sidebar-bg: rgba(5, 8, 15, 0.88);
+      --panel-bg: rgba(12, 17, 29, 0.78);
+      --panel-strong: rgba(12, 17, 29, 0.95);
+      --card-bg: linear-gradient(145deg, rgba(20, 27, 45, 0.72) 0%, rgba(8, 12, 22, 0.9) 100%);
+      --card-highlight-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.16) 0%, rgba(12, 17, 29, 0.92) 100%);
+      --border-subtle: rgba(16, 185, 129, 0.22);
+      --border-glow: rgba(52, 211, 153, 0.52);
+      --text-primary: #ffffff;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-contrast: #022c22;
+      --accent-glow: rgba(16, 185, 129, 0.4);
+      --badge-bg: rgba(16, 185, 129, 0.14);
+      --stage-3d-bg: radial-gradient(circle at 50% 42%, #111c2d 0%, #060911 72%, #020408 100%);
+      --shadow-card: 0 22px 50px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #f0fdfa 0%, #e6f4f1 55%, #d5ece8 100%);
+      --bg-solid: #f0fdfa;
+      --sidebar-bg: rgba(255, 255, 255, 0.86);
+      --panel-bg: rgba(255, 255, 255, 0.82);
+      --panel-strong: rgba(255, 255, 255, 0.96);
+      --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 253, 250, 0.92) 100%);
+      --card-highlight-bg: linear-gradient(145deg, rgba(15, 118, 110, 0.12) 0%, rgba(255, 255, 255, 0.96) 100%);
+      --border-subtle: rgba(15, 118, 110, 0.18);
+      --border-glow: rgba(13, 148, 136, 0.48);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0d9488;
+      --accent-bright: #0f766e;
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(13, 148, 136, 0.25);
+      --badge-bg: rgba(13, 148, 136, 0.1);
+      --stage-3d-bg: radial-gradient(circle at 50% 42%, #e2f1ef 0%, #cbdcd9 72%, #b5cbc8 100%);
+      --shadow-card: 0 18px 40px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* ==========================================================================
+       2. APP SHELL LAYOUT
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 60px 1fr 56px;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar stage"
+        "sidebar footer";
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px -4px var(--accent-glow);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .slide-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-body);
+    }
+
+    .slide-nav-btn:hover {
+      background: var(--badge-bg);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .slide-nav-btn.active {
+      background: var(--badge-bg);
+      color: var(--text-primary);
+      border-color: var(--border-glow);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+
+    .slide-nav-btn.active .nav-title {
+      color: #ffffff;
+      text-shadow: 0 0 8px var(--accent-bright), 0 0 18px var(--accent-bright), 0 0 32px var(--accent);
+    }
+
+    .nav-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      font-family: var(--font-title);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .slide-nav-btn.active .nav-num {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .nav-label-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-kicker {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .nav-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pdf-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .pdf-link-btn:hover {
+      border-color: var(--border-glow);
+      background: var(--badge-bg);
+      transform: translateY(-1px);
+    }
+
+    /* Topbar */
+    .topbar {
+      grid-area: topbar;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-bright);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-glow);
+      background: var(--badge-bg);
+    }
+
+    /* Stage */
+    .stage {
+      grid-area: stage;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide[data-title="Renders de Estúdio"] {
+      justify-content: flex-start;
+      padding-bottom: 16px;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide.slide-3d {
+      max-width: 100%;
+      height: 100%;
+      justify-content: stretch;
+    }
+
+    @keyframes slideEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    .footer-bar {
+      grid-area: footer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 30;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+      transition: width 0.3s ease;
+      width: 12.5%;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .nav-arrow-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--panel-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn.primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--border-glow);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       3. SLIDE TYPOGRAPHY & COMPONENTS
+       ========================================================================== */
+    .slide-header {
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-family: var(--font-title);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glow);
+      background: var(--badge-bg);
+      color: var(--accent-bright);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(34px, 4.6vw, 58px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-title);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px var(--accent-glow);
+      transition: all 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .cta-btn.secondary {
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      box-shadow: none;
+    }
+
+    .cta-btn.secondary:hover {
+      border-color: var(--border-glow);
+      background: var(--badge-bg);
+    }
+
+    .hero-footnote {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-render-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .hero-render-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-render-caption {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .render-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .render-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 12, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .img-lightbox.active {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      object-fit: contain;
+    }
+
+    .img-lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .img-lightbox-close {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .render-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+    }
+
+    .render-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #ececec;
+      display: block;
+    }
+
+    .render-card-info {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .render-card-title {
+      font-family: var(--font-title);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .render-card-sub {
+      font-size: 11.5px;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card.highlight {
+      background: var(--card-highlight-bg);
+      border-color: var(--border-glow);
+      border-top-color: var(--accent-bright);
+    }
+
+    .card-metric {
+      font-family: var(--font-title);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-bright);
+      line-height: 1;
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+    }
+
+    .callout-bar {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-bright);
+      background: var(--badge-bg);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE 3D VIEWER SLIDE
+       ========================================================================== */
+    .viewer-shell {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      height: 100%;
+      min-height: 460px;
+    }
+
+    .viewer-canvas-wrap {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: var(--stage-3d-bg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      min-height: 420px;
+    }
+
+    #stlCanvasHost {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #stlCanvasHost:active {
+      cursor: grabbing;
+    }
+
+    .viewer-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      pointer-events: auto;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-chip strong {
+      color: var(--text-primary);
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-bright);
+    }
+
+    .viewer-hud-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .preset-group {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--panel-strong);
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .preset-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--badge-bg);
+      color: #ffffff;
+      border-color: var(--border-glow);
+      text-shadow: 0 0 8px var(--accent-bright), 0 0 18px var(--accent-bright), 0 0 30px var(--accent);
+      box-shadow: 0 0 18px 0px var(--accent-glow);
+    }
+
+    .viewer-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 14, 18, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .viewer-overlay.hidden {
+      display: none;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid rgba(45, 212, 191, 0.2);
+      border-top-color: var(--accent-bright);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .viewer-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    .model-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .model-tab-btn {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.22);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s ease;
+    }
+
+    .model-tab-btn:hover {
+      border-color: var(--border-glow);
+      color: var(--text-primary);
+    }
+
+    .model-tab-btn.active {
+      background: var(--badge-bg);
+      color: #ffffff;
+      border-color: var(--border-glow);
+      text-shadow: 0 0 8px var(--accent-bright), 0 0 18px var(--accent-bright), 0 0 30px var(--accent);
+      box-shadow: 0 0 18px 0px var(--accent-glow);
+    }
+
+    .panel-section-title {
+      font-family: var(--font-title);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .spec-box {
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .spec-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .spec-val {
+      font-family: var(--font-title);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.22);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--badge-bg);
+      color: var(--text-primary);
+      border-color: var(--border-glow);
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.14);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .viewer-hint {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       5. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1040px) {
+      .viewer-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(360px, 1fr) auto;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "topbar"
+          "stage"
+          "footer";
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform 0.26s ease;
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .stage {
+        padding: 18px 16px;
+        align-items: flex-start;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .theme-switcher {
+        display: none;
+      }
+
+      .footer-meta {
+        display: none;
+      }
+
+      .footer-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .render-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .viewer-canvas-wrap {
+        min-height: 320px;
+      }
+
+      .icon-btn span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">1/4</div>
+        <div class="brand-text">
+          <span class="brand-title">Hélice-Batoque PET</span>
+          <span class="brand-sub">Engate Rápido 90° • Patente INPI</span>
+        </div>
+      </div>
+
+      <nav class="slide-list" id="slideList" aria-label="Slides da Apresentação"></nav>
+
+      <div class="sidebar-footer">
+        <a class="pdf-link-btn" href="Apresentacao_Comercial_Patente_PET.pdf" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Abrir Deck PDF
+        </a>
+        <a class="pdf-link-btn" href="models/tampa_com_alca_90.stl"
+          download="Tampa_Hibrida_Helice_Batoque_90_Graus.STL">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Baixar Modelo .STL
+        </a>
+      </div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de slides">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <span class="section-pill" id="topbarKicker">PATENTE DEPOSITADA — INPI</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="theme-switcher" role="group" aria-label="Tema visual">
+          <button class="theme-btn active" data-theme-set="pet-teal">PET Teal</button>
+          <button class="theme-btn" data-theme-set="cyber-dark">Cyber Dark</button>
+          <button class="theme-btn" data-theme-set="light">Light</button>
+        </div>
+        <button class="icon-btn" id="btnFullscreen" title="Tela cheia">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+          </svg>
+          <span>Tela Cheia</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="stage" id="slideStage">
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide active" data-kicker="Capa • Patente Depositada INPI" data-title="O Novo Padrão PET">
+        <div class="hero-split">
+          <div>
+            <div class="hero-badge">PATENTE DEPOSITADA — INPI</div>
+            <h1 class="hero-title">O Novo Padrão em Fechamento de Embalagens PET</h1>
+            <p class="hero-subtitle" style="margin-bottom:14px;">
+              Sistema Híbrido de Engate Rápido em <strong>1/4 de Volta (90°)</strong>: mais velocidade na linha de
+              envase, vedação superior e uma nova experiência para o consumidor.
+            </p>
+            <div class="callout-bar" style="margin-top:0;margin-bottom:24px;font-weight:600;">
+              Reduzimos mais de <strong>3 mm</strong> na altura do conjunto (tampa + gargalo) em relação ao padrão PCO 1881.
+            </div>
+            <div class="hero-actions">
+              <button class="cta-btn" data-goto-slide="3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+                Explorar Tampa Híbrida 90° em 3D
+              </button>
+              <button class="cta-btn secondary" data-goto-slide="4">
+                Ver Renders de Estúdio
+              </button>
+            </div>
+            <div class="hero-footnote">
+              Disposição Construtiva em Sistema de Fechamento Híbrido de Engate Rápido para Fabricantes de Preformas,
+              Tampas e Envasadores de Bebidas Não Carbonatadas.
+            </div>
+          </div>
+          <div class="hero-render-card">
+            <div style="position:relative;aspect-ratio:16/10;background:#1e242b;">
+              <img id="heroImgA" src="assets/renders/conjunto_com_alca_iso.png" alt="Conjunto Híbrido PET com Alças" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.9s ease;opacity:1;">
+              <img id="heroImgB" src="assets/renders/conjunto_sem_alca_iso.png" alt="Conjunto Híbrido PET sem Alças" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.9s ease;opacity:0;">
+            </div>
+            <div class="hero-render-caption">
+              <span><strong>Sistema Híbrido 90° em PET</strong></span>
+              <span id="heroBoomerangLabel">Versão 1 — Com Alças</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 01 / O DESAFIO -->
+      <section class="slide" data-kicker="01 / O Desafio" data-title="O Gargalo da Indústria">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">01 / O Desafio</div>
+            <h2 class="slide-title">O Gargalo da Indústria Atual</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 class="card-title">Na Linha de Envase</h3>
+            <ul class="bullet-list">
+              <li>Roscas convencionais exigem <strong>múltiplas voltas</strong> para fechamento completo.</li>
+              <li>Maior tempo de ciclo por garrafa e maior desgaste mecânico dos cabeçotes rosqueadores.</li>
+              <li>Risco de desalinhamento ("rosca espanada") em linhas de alta velocidade.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Na Experiência do Consumidor</h3>
+            <ul class="bullet-list">
+              <li>Abertura lenta e repetitiva no dia a dia.</li>
+              <li>Lacres tradicionais muitas vezes deixam rebarbas cortantes ou exigem força excessiva.</li>
+              <li>Pouca diferenciação visual e funcional entre marcas na gôndola.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout-bar">
+          <strong>A Oportunidade:</strong> A embalagem PET evoluiu em peso e resina, mas o sistema de fechamento
+          continua praticamente igual há décadas.
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 02 / A SOLUÇÃO -->
+      <section class="slide" data-kicker="02 / A Solução" data-title="Sistema Híbrido 90°">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">02 / A Solução</div>
+            <h2 class="slide-title">A Inovação: Sistema Híbrido 1/4 de Volta (90°)</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-metric">90°</div>
+            <h3 class="card-title">Engate Rápido</h3>
+            <p class="card-text">
+              Duas hélices curtas diametralmente opostas no gargalo com chanfro de entrada superior permitem abrir e
+              fechar com apenas <strong>um quarto de volta</strong>.
+            </p>
+          </article>
+          <article class="card highlight">
+            <div class="card-metric">2 em 1</div>
+            <h3 class="card-title">Batoque Oco Central</h3>
+            <p class="card-text">
+              Completa o alinhamento progressivo em etapas — iniciado pelo contato do anel interno da tampa e
+              direcionado pelo chanfro a 45° na base da circunferência extrudada das cavas, com apoio das hastes do
+              gargalo — atuando como guia final de centralização e vedação radial por interferência elástica.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-metric">100%</div>
+            <h3 class="card-title">Lacre Inviolável</h3>
+            <p class="card-text">
+              Anel de lacre com pontes frangíveis e aletas flexíveis de retenção que flexionam na entrada e travam no
+              anel cônico a 45° e degrau de retenção.
+            </p>
+          </article>
+        </div>
+        <div class="callout-bar">
+          <strong>Peça Única &amp; Redução de Altura (&gt; 3 mm):</strong> Tampa injetada em peça única (sem batoques ou
+          vedantes montados separadamente) e com <strong>redução superior a 3 mm na altura</strong> em relação às tampas
+          roscadas convencionais de mercado — gerando economia direta de resina e menor peso por unidade.
+        </div>
+      </section>
+
+      <!-- SLIDE 4: MODELO 3D INTERATIVO -->
+      <section class="slide slide-3d" data-kicker="Engenharia 3D • Sistema Híbrido 90°"
+        data-title="Visualizador 3D (STL)">
+        <div class="viewer-shell">
+          <div class="viewer-canvas-wrap">
+            <div id="stlCanvasHost"></div>
+
+            <div class="viewer-hud-top">
+              <div class="hud-chip">
+                <span class="hud-dot"></span>
+                <span id="hudModelTitle"><strong>Tampa Híbrida Hélice-Batoque</strong> • Tampa com Alça (90°)</span>
+              </div>
+              <div class="hud-chip" id="hudStatusChip">
+                Carregando geometria CAD...
+              </div>
+            </div>
+
+            <div class="viewer-hud-bottom">
+              <div class="preset-group" role="group" aria-label="Vistas da câmera">
+                <button class="preset-btn active" data-cam-preset="iso">Isométrica</button>
+                <button class="preset-btn" data-cam-preset="top">Superior</button>
+                <button class="preset-btn" data-cam-preset="bottom">Inferior (Interna)</button>
+                <button class="preset-btn" data-cam-preset="front">Frontal</button>
+              </div>
+              <div class="hud-chip">
+                Arraste para girar • Scroll para zoom • Botão direito para mover
+              </div>
+            </div>
+
+            <div class="viewer-overlay" id="stlOverlay">
+              <div class="spinner" id="stlSpinner"></div>
+              <div id="stlOverlayText" style="max-width:420px;font-size:14px;color:var(--text-secondary);">
+                Carregando modelo 3D <code>models/tampa_com_alca_90.stl</code>...
+              </div>
+              <label class="cta-btn" id="stlFileFallbackBtn" style="display:none;cursor:pointer;">
+                Selecionar arquivo .STL local
+                <input type="file" id="stlFileInput" accept=".stl,.STL" style="display:none;">
+              </label>
+            </div>
+          </div>
+
+          <aside class="viewer-panel">
+            <div>
+              <div class="panel-section-title">Configuração do Modelo (5 Opções)</div>
+              <div class="model-tabs" id="modelTabs">
+                <button class="model-tab-btn active" data-model-url="models/tampa_com_alca_90.stl"
+                  data-model-label="Tampa com Alça (90°)">
+                  <span>1. Tampa com Alça</span>
+                  <span>●</span>
+                </button>
+                <button class="model-tab-btn" data-model-url="models/gargalo_hibrido.stl"
+                  data-model-label="Gargalo Híbrido 90°">
+                  <span>2. Gargalo</span>
+                  <span>○</span>
+                </button>
+                <button class="model-tab-btn" data-model-url="models/tampa_sem_alca.stl"
+                  data-model-label="Tampa sem Alça (Saia Recartilhada)">
+                  <span>3. Tampa sem Alça</span>
+                  <span>○</span>
+                </button>
+                <button class="model-tab-btn" data-model-url="models/conjunto_com_alca.stl"
+                  data-model-label="Conjunto Montado (Tampa c/ Alça + Gargalo)">
+                  <span>4. Conjunto c/ Alça</span>
+                  <span>○</span>
+                </button>
+                <button class="model-tab-btn" data-model-url="models/conjunto_sem_alca.stl"
+                  data-model-label="Conjunto Montado (Tampa s/ Alça + Gargalo)">
+                  <span>5. Conjunto s/ Alça</span>
+                  <span>○</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-section-title">Metrologia da Malha STL</div>
+              <div class="spec-grid">
+                <div class="spec-box">
+                  <span class="spec-label">Largura (X)</span>
+                  <span class="spec-val" id="dimX">— mm</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Profundidade (Y)</span>
+                  <span class="spec-val" id="dimY">— mm</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Altura (Z)</span>
+                  <span class="spec-val" id="dimZ">— mm</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Triângulos</span>
+                  <span class="spec-val" id="triCount">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-section-title">Modos de Inspeção</div>
+              <div class="toggle-grid">
+                <button class="toggle-btn active" id="btnAutoRotate">
+                  <span>Auto-Rotação</span>
+                  <span id="lblAutoRotate">ON</span>
+                </button>
+                <button class="toggle-btn" id="btnWireframe">
+                  <span>Malha Wireframe</span>
+                  <span id="lblWireframe">OFF</span>
+                </button>
+                <button class="toggle-btn" id="btnXray">
+                  <span>Modo Raio-X (Translúcido)</span>
+                  <span id="lblXray">OFF</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-section-title">Cor do Polímero (PP / PEAD)</div>
+              <div class="swatch-row" id="swatchRow">
+                <button class="swatch-btn active" data-color="#047857" title="Verde Rubi"
+                  style="background:#047857;"></button>
+                <button class="swatch-btn" data-color="#d9f4f7" data-pet="true" title="PET Cristal (Realista)"
+                  style="background:linear-gradient(135deg,#ffffff 0%,#a5f3fc 100%);"></button>
+                <button class="swatch-btn" data-color="#e2e8f0" title="Branco PET" style="background:#e2e8f0;"></button>
+                <button class="swatch-btn" data-color="#0ea5e9" title="Azul Mineral"
+                  style="background:#0ea5e9;"></button>
+                <button class="swatch-btn" data-color="#14b8a6" title="Verde Esmeralda"
+                  style="background:#14b8a6;"></button>
+                <button class="swatch-btn" data-color="#334155" title="Grafite" style="background:#334155;"></button>
+                <button class="swatch-btn" data-color="#facc15" title="Amarelo" style="background:#facc15;"></button>
+              </div>
+            </div>
+
+            <div class="viewer-hint">
+              Dica: use a vista <strong>Inferior (Interna)</strong> ou o <strong>Modo Raio-X</strong> para inspecionar o
+              batoque oco central, as cavas helicoidais de 1/4 de volta e as aletas do lacre inviolável.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: RENDERS DE ESTÚDIO -->
+      <section class="slide" data-kicker="Renders 3D • Estúdio Blender" data-title="Renders de Estúdio">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Renders de Estúdio</div>
+            <h2 class="slide-title" id="renderGalleryTitle">Tampa com Alça — Polímero Verde PET</h2>
+          </div>
+          <div class="preset-group" id="renderGalleryTabs" role="group" aria-label="Selecionar modelo dos renders">
+            <button class="preset-btn active" data-render-prefix="tampa" data-render-title="Tampa com Alça">1. Tampa c/
+              Alça</button>
+            <button class="preset-btn" data-render-prefix="gargalo" data-render-title="Gargalo Híbrido 90°">2.
+              Gargalo</button>
+            <button class="preset-btn" data-render-prefix="tampa_sem_alca" data-render-title="Tampa sem Alça">3. Tampa
+              s/ Alça</button>
+            <button class="preset-btn" data-render-prefix="conjunto_com_alca"
+              data-render-title="Conjunto Montado c/ Alça">4. Conjunto c/ Alça</button>
+            <button class="preset-btn" data-render-prefix="conjunto_sem_alca"
+              data-render-title="Conjunto Montado s/ Alça">5. Conjunto s/ Alça</button>
+          </div>
+        </div>
+        <div class="render-gallery">
+          <article class="render-card">
+            <img id="renderImgIso" src="assets/renders/tampa_iso.png" alt="Vista Isométrica 3/4">
+            <div class="render-card-info">
+              <span class="render-card-title">Vista Isométrica 3/4</span>
+              <span class="render-card-sub">Perspectiva de Estúdio</span>
+            </div>
+          </article>
+          <article class="render-card">
+            <img id="renderImgFrontal" src="assets/renders/tampa_frontal.png" alt="Vista Frontal">
+            <div class="render-card-info">
+              <span class="render-card-title">Vista Frontal</span>
+              <span class="render-card-sub">Perfil e Ergonomia</span>
+            </div>
+          </article>
+          <article class="render-card">
+            <img id="renderImgSuperior" src="assets/renders/tampa_superior.png" alt="Vista Superior">
+            <div class="render-card-info">
+              <span class="render-card-title">Vista Superior</span>
+              <span class="render-card-sub">Geometria Superior</span>
+            </div>
+          </article>
+          <article class="render-card">
+            <img id="renderImgInterna" src="assets/renders/tampa_interna.png" alt="Vista Inferior Interna">
+            <div class="render-card-info">
+              <span class="render-card-title">Vista Inferior (Interna)</span>
+              <span class="render-card-sub">Batoque, Cavas 45° e Lacre</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 03 / PORTFÓLIO -->
+      <section class="slide" data-kicker="03 / Portfólio" data-title="Duas Versões de Design">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">03 / Portfólio</div>
+            <h2 class="slide-title">Versatilidade de Design: Duas Versões</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card highlight">
+            <h3 class="card-title">Versão 1 — Com Duas Alças Opostas (Modelo 3D Ativo)</h3>
+            <ul class="bullet-list">
+              <li><strong>Ergonomia superior:</strong> abertura intuitiva com dois dedos em 90°.</li>
+              <li><strong>Alças triangulares com funil drenante:</strong> geometria triangular de alta resistência e menor área geométrica para apoio anatômico dos dedos, com alívio interno em funil por <em>loft</em> que reduz material e drena respingos no envase ou consumo.</li>
+              <li><strong>Diferenciação imediata na gôndola:</strong> visual moderno e funcional para águas, chás,
+                isotônicos e sucos.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Versão 2 — Sem Alças (Saia Recartilhada)</h3>
+            <ul class="bullet-list">
+              <li><strong>Transição imediata:</strong> saia externa recartilhada contínua, compatível com alimentadores
+                e cabeçotes convencionais.</li>
+              <li><strong>Mesma tecnologia interna:</strong> batoque guia/vedante, cavas helicoidais e lacre inviolável
+                em 1/4 de volta.</li>
+              <li><strong>Ideal para linhas existentes</strong> que buscam ganho de velocidade sem trocar o visual
+                clássico.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 04 / BENEFÍCIOS -->
+      <section class="slide" data-kicker="04 / Benefícios" data-title="Cadeia Produtiva">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">04 / Benefícios</div>
+            <h2 class="slide-title">Valor Gerado em Toda a Cadeia Produtiva</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Fabricantes de Preformas</h3>
+            <ul class="bullet-list">
+              <li>Compatível com polímeros termoplásticos soprados ou injetados (PET, PEAD, PP).</li>
+              <li>Geometria de gargalo otimizada para injeção e sopro em alta cavidade.</li>
+              <li>Oferta de um produto patenteado de alto valor agregado.</li>
+            </ul>
+          </article>
+          <article class="card highlight">
+            <h3 class="card-title">Fabricantes de Tampas</h3>
+            <ul class="bullet-list">
+              <li>Tampa em <strong>peça única</strong> (reduz etapas de montagem de liner/batoque).</li>
+              <li>Aletas flexíveis que facilitam a desmoldagem e a aplicação na linha.</li>
+              <li>Atende mercados de bebidas não carbonatadas, lácteos, cosméticos e químicos.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Envasadores de Bebidas</h3>
+            <ul class="bullet-list">
+              <li><strong>Ultra velocidade:</strong> centralização progressiva em etapas — do contato inicial do anel
+                interno ao chanfro a 45° na base da circunferência extrudada das cavas, com apoio das hastes do gargalo
+                — conduzindo a tampa até o batoque central para vedação e fechamento preciso em 1/4 de volta.</li>
+              <li><strong>Estanqueidade garantida:</strong> vedação radial contínua contra a parede interna.</li>
+              <li><strong>Inovação visível:</strong> argumento forte de marketing para o consumidor final.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 05 / MERCADO -->
+      <section class="slide" data-kicker="05 / Mercado" data-title="Mercados e Aplicações">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">05 / Mercado</div>
+            <h2 class="slide-title">Mercados e Aplicações Ideais</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card highlight">
+            <h3 class="card-title">Bebidas Não Carbonatadas (Foco Principal)</h3>
+            <ul class="bullet-list">
+              <li>Água mineral e saborizada</li>
+              <li>Sucos, néctares e bebidas à base de soja/aveia</li>
+              <li>Chás prontos e isotônicos</li>
+              <li>Bebidas lácteas e funcionais</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Outros Segmentos Compatíveis</h3>
+            <ul class="bullet-list">
+              <li><strong>Alimentos líquidos:</strong> óleos, molhos e caldos</li>
+              <li><strong>Cosméticos e Higiene:</strong> loções, shampoos e sabonetes líquidos</li>
+              <li><strong>Domissanitários e Químicos:</strong> embalagens rígidas ou semirrígidas em PEAD/PP/PET</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: LICENCIAMENTO -->
+      <section class="slide" data-kicker="Licenciamento" data-title="Licenciamento">
+        <div class="hero-badge">OPORTUNIDADE DE LICENCIAMENTO</div>
+        <h2 class="hero-title">Vamos Levar Essa Inovação para a Sua Linha de Produção</h2>
+        <p class="hero-subtitle">
+          Patente depositada no INPI. Disponível exclusivamente para <strong>licenciamento por royalties</strong> para
+          fabricantes de preformas, tampas e envasadores.
+        </p>
+        <div class="hero-actions">
+          <a class="cta-btn" href="Apresentacao_Comercial_Patente_PET.pdf" target="_blank" rel="noopener">
+            Visualizar Apresentação PDF Completa
+          </a>
+          <a class="cta-btn secondary" href="Apresentacao_Comercial_Patente_PET.pdf"
+            download="Apresentacao_Comercial_Patente_PET.pdf">
+            Baixar Deck Comercial (.PDF)
+          </a>
+          <button class="cta-btn secondary" data-goto-slide="3">
+            Revisitar Modelo 3D
+          </button>
+        </div>
+        <div class="hero-footnote">
+          Solicite os desenhos técnicos completos e amostras de engenharia • Contato Comercial / Titular da Patente
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="footer-meta">
+        <span>Sistema Híbrido Hélice-Batoque 1/4 de Volta (90°)</span>
+      </div>
+      <div class="footer-controls">
+        <button class="nav-arrow-btn" id="btnPrev">← Anterior</button>
+        <span class="slide-counter" id="slideCounter">1 / 8</span>
+        <button class="nav-arrow-btn primary" id="btnNext">Próximo →</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="img-lightbox" id="imgLightbox">
+    <img id="imgLightboxSrc" src="" alt="Render ampliado">
+    <div class="img-lightbox-bar">
+      <span id="imgLightboxCaption"></span>
+      <button class="img-lightbox-close" id="imgLightboxClose">✕ Fechar (ESC)</button>
+    </div>
+  </div>
+
+  <script src="models/embedded_models.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. SLIDE NAVIGATION & THEME STATE
+    // =========================================================================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideListEl = document.getElementById('slideList');
+    const topbarKicker = document.getElementById('topbarKicker');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const sidebar = document.getElementById('sidebar');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+    let currentSlide = 0;
+    let viewerInitialized = false;
+
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'slide-nav-btn' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = `
+        <span class="nav-num">${idx + 1}</span>
+        <span class="nav-label-wrap">
+          <span class="nav-kicker">${slide.dataset.kicker || ''}</span>
+          <span class="nav-title">${slide.dataset.title || 'Slide ' + (idx + 1)}</span>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        goToSlide(idx);
+        sidebar.classList.remove('open');
+      });
+      slideListEl.appendChild(btn);
+    });
+
+    const navButtons = Array.from(slideListEl.querySelectorAll('.slide-nav-btn'));
+
+    function goToSlide(index) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      currentSlide = target;
+
+      slides.forEach((s, i) => s.classList.toggle('active', i === target));
+      navButtons.forEach((b, i) => b.classList.toggle('active', i === target));
+
+      const activeSlide = slides[target];
+      topbarKicker.textContent = activeSlide.dataset.kicker || '';
+      slideCounter.textContent = `${target + 1} / ${slides.length}`;
+      progressFill.style.width = `${((target + 1) / slides.length) * 100}%`;
+
+      btnPrev.disabled = target === 0;
+      btnNext.disabled = target === slides.length - 1;
+
+      if (activeSlide.classList.contains('slide-3d')) {
+        if (!viewerInitialized) {
+          initThreeViewer();
+        } else {
+          resizeViewer();
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-goto-slide]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const idx = Number(el.getAttribute('data-goto-slide'));
+        if (!Number.isNaN(idx)) goToSlide(idx);
+      });
+    });
+
+    btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+    btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(currentSlide - 1);
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-theme-set');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-theme-set]').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+      });
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    // =========================================================================
+    // 2. THREE.JS STL VIEWER
+    // =========================================================================
+    const STL_URL = 'models/tampa_com_alca_90.stl';
+    const canvasHost = document.getElementById('stlCanvasHost');
+    const stlOverlay = document.getElementById('stlOverlay');
+    const stlSpinner = document.getElementById('stlSpinner');
+    const stlOverlayText = document.getElementById('stlOverlayText');
+    const stlFileFallbackBtn = document.getElementById('stlFileFallbackBtn');
+    const stlFileInput = document.getElementById('stlFileInput');
+    const hudStatusChip = document.getElementById('hudStatusChip');
+
+    let renderer, scene, camera, controls, capMesh, modelRadius = 20;
+    let isAutoRotate = true;
+    let isWireframe = false;
+    let isXray = false;
+    let isPetCrystal = false;
+    let currentColorHex = '#047857';
+
+    function initThreeViewer() {
+      viewerInitialized = true;
+
+      scene = new THREE.Scene();
+
+      const width = canvasHost.clientWidth || 720;
+      const height = canvasHost.clientHeight || 480;
+
+      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 2000);
+      camera.position.set(42, 34, 48);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(width, height);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      canvasHost.appendChild(renderer.domElement);
+
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+
+      // Studio Lighting
+      const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.65);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      keyLight.position.set(45, 75, 55);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x2dd4bf, 0.85);
+      rimLight.position.set(-55, 30, -45);
+      scene.add(rimLight);
+
+      const bottomFill = new THREE.DirectionalLight(0x94a3b8, 0.45);
+      bottomFill.position.set(0, -60, 20);
+      scene.add(bottomFill);
+
+      // Subtle reference grid removed per user request
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.autoRotate = isAutoRotate;
+      controls.autoRotateSpeed = 1.6;
+      controls.minDistance = 12;
+      controls.maxDistance = 300;
+
+      window.addEventListener('resize', resizeViewer);
+      animate();
+      loadStlFromUrl(STL_URL);
+    }
+
+    function resizeViewer() {
+      if (!renderer || !camera) return;
+      const w = canvasHost.clientWidth;
+      const h = canvasHost.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (controls) controls.update();
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    function buildMaterial() {
+      if (isPetCrystal && !isXray) {
+        return new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color('#e6fafc'),
+          metalness: 0.0,
+          roughness: 0.08,
+          transmission: 0.88,
+          ior: 1.57,
+          thickness: 2.2,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          wireframe: isWireframe,
+          side: THREE.DoubleSide
+        });
+      }
+      return new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(currentColorHex),
+        metalness: 0.04,
+        roughness: isXray ? 0.18 : 0.34,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.24,
+        wireframe: isWireframe,
+        transparent: isXray,
+        opacity: isXray ? 0.42 : 1.0,
+        depthWrite: !isXray,
+        side: THREE.DoubleSide
+      });
+    }
+
+    function applyGeometryToScene(geometry) {
+      if (capMesh) {
+        scene.remove(capMesh);
+        capMesh.geometry.dispose();
+        capMesh.material.dispose();
+      }
+
+      geometry.computeVertexNormals();
+      geometry.computeBoundingBox();
+
+      const box = geometry.boundingBox;
+      const size = new THREE.Vector3();
+      box.getSize(size);
+
+      // Update metrology display before rotation/centering (CAD units in mm)
+      document.getElementById('dimX').textContent = `${size.x.toFixed(2)} mm`;
+      document.getElementById('dimY').textContent = `${size.y.toFixed(2)} mm`;
+      document.getElementById('dimZ').textContent = `${size.z.toFixed(2)} mm`;
+      const triangles = geometry.index
+        ? geometry.index.count / 3
+        : geometry.attributes.position.count / 3;
+      document.getElementById('triCount').textContent = Math.round(triangles).toLocaleString('pt-BR');
+
+      // Center geometry at origin
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+      geometry.translate(-center.x, -center.y, -center.z);
+
+      // STL already has Y-up (lacre at -Y, dome at +Y) matching Three.js Y-up
+
+      geometry.computeBoundingSphere();
+      modelRadius = geometry.boundingSphere ? geometry.boundingSphere.radius : Math.max(size.x, size.y, size.z) * 0.6;
+
+      capMesh = new THREE.Mesh(geometry, buildMaterial());
+      capMesh.castShadow = true;
+      capMesh.receiveShadow = true;
+      scene.add(capMesh);
+
+      setCameraPreset('iso');
+      stlOverlay.classList.add('hidden');
+      hudStatusChip.innerHTML = `<strong style="color:var(--accent-bright);">Modelo 3D Ativo</strong>`;
+    }
+
+    async function loadStlFromUrl(url) {
+      try {
+        stlOverlay.classList.remove('hidden');
+        stlSpinner.style.display = 'block';
+        stlFileFallbackBtn.style.display = 'none';
+        stlOverlayText.innerHTML = `Carregando modelo 3D <code>${url}</code>...`;
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const buffer = await response.arrayBuffer();
+        const loader = new STLLoader();
+        const geometry = loader.parse(buffer);
+        applyGeometryToScene(geometry);
+      } catch (err) {
+        if (window.EMBEDDED_STLS && window.EMBEDDED_STLS[url]) {
+          const bin = atob(window.EMBEDDED_STLS[url]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const loader = new STLLoader();
+          const geometry = loader.parse(bytes.buffer);
+          applyGeometryToScene(geometry);
+          return;
+        }
+        stlSpinner.style.display = 'none';
+        stlFileFallbackBtn.style.display = 'inline-flex';
+        hudStatusChip.textContent = 'Selecione o .STL localmente';
+        stlOverlayText.innerHTML = `
+          Não foi possível carregar <code>${url}</code> automaticamente (comum ao abrir via <code>file://</code>).<br>
+          Clique abaixo para selecionar o arquivo <strong>.STL</strong> no seu computador ou sirva a pasta via HTTP local.
+        `;
+      }
+    }
+
+    stlFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      const loader = new STLLoader();
+      const geometry = loader.parse(buffer);
+      applyGeometryToScene(geometry);
+    });
+
+    function setCameraPreset(preset) {
+      if (!camera || !controls) return;
+      const d = modelRadius * 2.45;
+      controls.target.set(0, 0, 0);
+
+      if (preset === 'iso') {
+        camera.position.set(d * 0.85, d * 0.65, d * 0.95);
+      } else if (preset === 'top') {
+        camera.position.set(0, d * 1.25, 0.01);
+      } else if (preset === 'bottom') {
+        camera.position.set(0, -d * 1.25, 0.01);
+      } else if (preset === 'front') {
+        camera.position.set(0, d * 0.15, d * 1.25);
+      }
+      controls.update();
+
+      document.querySelectorAll('[data-cam-preset]').forEach((btn) =>
+        btn.classList.toggle('active', btn.getAttribute('data-cam-preset') === preset)
+      );
+    }
+
+    document.querySelectorAll('[data-cam-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCameraPreset(btn.getAttribute('data-cam-preset'));
+      });
+    });
+
+    // Inspection Toggles
+    const btnAutoRotate = document.getElementById('btnAutoRotate');
+    const lblAutoRotate = document.getElementById('lblAutoRotate');
+    btnAutoRotate.addEventListener('click', () => {
+      isAutoRotate = !isAutoRotate;
+      if (controls) controls.autoRotate = isAutoRotate;
+      btnAutoRotate.classList.toggle('active', isAutoRotate);
+      lblAutoRotate.textContent = isAutoRotate ? 'ON' : 'OFF';
+    });
+
+    const btnWireframe = document.getElementById('btnWireframe');
+    const lblWireframe = document.getElementById('lblWireframe');
+    btnWireframe.addEventListener('click', () => {
+      isWireframe = !isWireframe;
+      if (capMesh) capMesh.material.wireframe = isWireframe;
+      btnWireframe.classList.toggle('active', isWireframe);
+      lblWireframe.textContent = isWireframe ? 'ON' : 'OFF';
+    });
+
+    const btnXray = document.getElementById('btnXray');
+    const lblXray = document.getElementById('lblXray');
+    btnXray.addEventListener('click', () => {
+      isXray = !isXray;
+      if (capMesh) {
+        capMesh.material.dispose();
+        capMesh.material = buildMaterial();
+      }
+      btnXray.classList.toggle('active', isXray);
+      lblXray.textContent = isXray ? 'ON' : 'OFF';
+    });
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentColorHex = btn.getAttribute('data-color');
+        isPetCrystal = btn.getAttribute('data-pet') === 'true';
+        if (capMesh) {
+          capMesh.material.dispose();
+          capMesh.material = buildMaterial();
+        }
+        document.querySelectorAll('.swatch-btn').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+      });
+    });
+
+    document.querySelectorAll('.model-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.model-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          const dot = b.querySelector('span:last-child');
+          if (dot) dot.textContent = b === btn ? '●' : '○';
+        });
+        const url = btn.getAttribute('data-model-url');
+        const label = btn.getAttribute('data-model-label');
+        const hudTitle = document.getElementById('hudModelTitle');
+        if (hudTitle) hudTitle.innerHTML = `<strong>Tampa Híbrida Hélice-Batoque</strong> • ${label}`;
+        loadStlFromUrl(url);
+      });
+    });
+
+    document.querySelectorAll('[data-render-prefix]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prefix = btn.getAttribute('data-render-prefix');
+        const title = btn.getAttribute('data-render-title');
+        document.querySelectorAll('[data-render-prefix]').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+        document.getElementById('renderGalleryTitle').textContent = `${title} — Polímero Verde PET`;
+        document.getElementById('renderImgIso').src = `assets/renders/${prefix}_iso.png`;
+        document.getElementById('renderImgFrontal').src = `assets/renders/${prefix}_frontal.png`;
+        document.getElementById('renderImgSuperior').src = `assets/renders/${prefix}_superior.png`;
+        document.getElementById('renderImgInterna').src = `assets/renders/${prefix}_interna.png`;
+      });
+    });
+
+    // Lightbox for Render Cards
+    const imgLightbox = document.getElementById('imgLightbox');
+    const imgLightboxSrc = document.getElementById('imgLightboxSrc');
+    const imgLightboxCaption = document.getElementById('imgLightboxCaption');
+    const imgLightboxClose = document.getElementById('imgLightboxClose');
+
+    document.querySelectorAll('.render-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const title = card.querySelector('.render-card-title')?.textContent || '';
+        const modelTitle = document.getElementById('renderGalleryTitle')?.textContent || '';
+        if (!img) return;
+        imgLightboxSrc.src = img.src;
+        imgLightboxCaption.textContent = `${modelTitle} — ${title}`;
+        imgLightbox.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      imgLightbox.classList.remove('active');
+      imgLightboxSrc.src = '';
+    }
+
+    imgLightboxClose.addEventListener('click', closeLightbox);
+    imgLightbox.addEventListener('click', (e) => {
+      if (e.target === imgLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Automatic Boomerang Crossfade on Cover (Conjunto c/ Alça <-> Conjunto s/ Alça)
+    const heroImgA = document.getElementById('heroImgA');
+    const heroImgB = document.getElementById('heroImgB');
+    const heroBoomerangLabel = document.getElementById('heroBoomerangLabel');
+    let heroShowB = false;
+    setInterval(() => {
+      heroShowB = !heroShowB;
+      if (heroImgA && heroImgB) {
+        heroImgA.style.opacity = heroShowB ? '0' : '1';
+        heroImgB.style.opacity = heroShowB ? '1' : '0';
+      }
+      if (heroBoomerangLabel) {
+        heroBoomerangLabel.textContent = heroShowB ? 'Versão 2 — Sem Alças' : 'Versão 1 — Com Alças';
+      }
+    }, 3000);
+
+    // Initialize first slide state
+    goToSlide(0);
+  </script>
+</body>
+
+</html>
