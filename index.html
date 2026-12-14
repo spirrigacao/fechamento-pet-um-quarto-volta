@@ -1598,19 +1598,14 @@
         <div class="slide-header">
           <div>
             <div class="slide-kicker">Renders de Estúdio</div>
-            <h2 class="slide-title" id="renderGalleryTitle">Tampa com Alça — Polímero Verde PET</h2>
+            <h2 class="slide-title" id="renderGalleryTitle">Tampa com Alça — Polímero Verde Folha</h2>
           </div>
           <div class="preset-group" id="renderGalleryTabs" role="group" aria-label="Selecionar modelo dos renders">
-            <button class="preset-btn active" data-render-prefix="tampa" data-render-title="Tampa com Alça">1. Tampa c/
-              Alça</button>
-            <button class="preset-btn" data-render-prefix="gargalo" data-render-title="Gargalo Híbrido 90°">2.
-              Gargalo</button>
-            <button class="preset-btn" data-render-prefix="tampa_sem_alca" data-render-title="Tampa sem Alça">3. Tampa
-              s/ Alça</button>
-            <button class="preset-btn" data-render-prefix="conjunto_com_alca"
-              data-render-title="Conjunto Montado c/ Alça">4. Conjunto c/ Alça</button>
-            <button class="preset-btn" data-render-prefix="conjunto_sem_alca"
-              data-render-title="Conjunto Montado s/ Alça">5. Conjunto s/ Alça</button>
+            <button class="preset-btn active" data-render-prefix="tampa" data-render-title="Tampa com Alça — Polímero Verde Folha">1. Tampa c/ Alça</button>
+            <button class="preset-btn" data-render-prefix="gargalo" data-render-title="Gargalo Híbrido 90° — PET Cristal">2. Gargalo</button>
+            <button class="preset-btn" data-render-prefix="tampa_sem_alca" data-render-title="Tampa sem Alça — Polímero Verde Folha">3. Tampa s/ Alça</button>
+            <button class="preset-btn" data-render-prefix="conjunto_com_alca" data-render-title="Conjunto c/ Alça — PET Cristal + Verde Folha">4. Conjunto c/ Alça</button>
+            <button class="preset-btn" data-render-prefix="conjunto_sem_alca" data-render-title="Conjunto s/ Alça — PET Cristal + Verde Folha">5. Conjunto s/ Alça</button>
           </div>
         </div>
         <div class="render-gallery">
@@ -2237,7 +2232,7 @@
         document.querySelectorAll('[data-render-prefix]').forEach((b) =>
           b.classList.toggle('active', b === btn)
         );
-        document.getElementById('renderGalleryTitle').textContent = `${title} — Polímero Verde PET`;
+        document.getElementById('renderGalleryTitle').textContent = title;
         document.getElementById('renderImgIso').src = `assets/renders/${prefix}_iso.png`;
         document.getElementById('renderImgFrontal').src = `assets/renders/${prefix}_frontal.png`;
         document.getElementById('renderImgSuperior').src = `assets/renders/${prefix}_superior.png`;
