@@ -128,14 +128,28 @@
     .app-shell {
       display: grid;
       grid-template-columns: 280px 1fr;
-      grid-template-rows: 60px 1fr 56px;
+      grid-template-rows: 60px minmax(0, 1fr) auto;
       grid-template-areas:
         "sidebar topbar"
         "sidebar stage"
         "sidebar footer";
-      width: 100vw;
+      width: 100%;
       height: 100vh;
+      height: 100dvh;
       position: relative;
+      overflow: hidden;
+    }
+
+    body.pseudo-fullscreen .app-shell {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "topbar"
+        "stage"
+        "footer";
+    }
+
+    body.pseudo-fullscreen .sidebar {
+      display: none;
     }
 
     /* Sidebar */
@@ -485,7 +499,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      min-height: 56px;
+      padding: 8px 24px calc(8px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--border-subtle);
       background: var(--panel-bg);
       backdrop-filter: blur(14px);
@@ -1267,9 +1282,18 @@
         display: none;
       }
 
+      .footer-bar {
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+
       .footer-controls {
         width: 100%;
         justify-content: space-between;
+      }
+
+      .nav-arrow-btn {
+        padding: 0 12px;
+        font-size: 12.5px;
       }
     }
 
@@ -1933,13 +1957,50 @@
       });
     });
 
-    document.getElementById('btnFullscreen').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    function updateFullscreenBtn() {
+      const isFs = Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.body.classList.contains('pseudo-fullscreen')
+      );
+      btnFullscreen.style.borderColor = isFs ? 'var(--border-glow)' : '';
+      btnFullscreen.style.background = isFs ? 'var(--badge-bg)' : '';
+      const span = btnFullscreen.querySelector('span');
+      if (span) span.textContent = isFs ? 'Sair Tela Cheia' : 'Tela Cheia';
+      btnFullscreen.title = isFs ? 'Sair da tela cheia' : 'Tela cheia';
+      if (viewerInitialized) setTimeout(resizeViewer, 120);
+    }
+
+    btnFullscreen.addEventListener('click', async () => {
+      const el = document.documentElement;
+      const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const reqFs = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+
+      if (isNativeFs && exitFs) {
+        try { await exitFs.call(document); } catch (_) {}
+        document.body.classList.remove('pseudo-fullscreen');
+        updateFullscreenBtn();
+        return;
       }
+
+      if (reqFs) {
+        try {
+          await reqFs.call(el);
+          updateFullscreenBtn();
+          return;
+        } catch (_) {
+          // Fallback for iOS / restricted mobile browsers
+        }
+      }
+
+      document.body.classList.toggle('pseudo-fullscreen');
+      updateFullscreenBtn();
     });
+
+    document.addEventListener('fullscreenchange', updateFullscreenBtn);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
 
     // =========================================================================
     // 2. THREE.JS STL VIEWER
