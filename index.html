@@ -1212,10 +1212,55 @@
     /* ==========================================================================
        5. RESPONSIVE DESIGN
        ========================================================================== */
-    @media (max-width: 1040px) {
+    @media (max-width: 1040px), (max-height: 540px) {
+      .slide.slide-3d {
+        height: auto;
+        padding-bottom: 20px;
+      }
+
       .viewer-shell {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(360px, 1fr) auto;
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: 0;
+      }
+
+      .viewer-canvas-wrap {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: auto;
+      }
+
+      .viewer-hud-top {
+        order: 1;
+        position: static;
+        padding: 10px 12px 6px;
+        pointer-events: auto;
+      }
+
+      #stlCanvasHost {
+        order: 2;
+        width: 100%;
+        height: 300px;
+        flex-shrink: 0;
+      }
+
+      .viewer-hud-bottom {
+        order: 3;
+        position: static;
+        padding: 8px 12px 10px;
+        pointer-events: auto;
+        justify-content: center;
+      }
+
+      .viewer-hud-bottom .hud-chip {
+        display: none;
+      }
+
+      .viewer-panel {
+        overflow-y: visible;
+        height: auto;
       }
 
       .grid-3 {
