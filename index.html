@@ -152,6 +152,28 @@
       display: none;
     }
 
+    body.pseudo-fullscreen .topbar {
+      padding: 4px 12px;
+      min-height: 44px;
+    }
+
+    body.pseudo-fullscreen .topbar-left {
+      display: none;
+    }
+
+    body.pseudo-fullscreen .topbar-right {
+      margin-left: auto;
+    }
+
+    body.pseudo-fullscreen .footer-bar {
+      padding: 6px 14px calc(6px + env(safe-area-inset-bottom, 0px));
+      min-height: 46px;
+    }
+
+    body.pseudo-fullscreen .stage {
+      padding: 12px 14px;
+    }
+
     /* Sidebar */
     .sidebar {
       grid-area: sidebar;
@@ -1296,10 +1318,19 @@
         display: inline-flex;
       }
 
+      .topbar {
+        min-height: 56px;
+        height: auto;
+        padding: 6px 12px;
+        gap: 8px;
+      }
+
       .section-pill {
-        max-width: 190px;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        max-width: none;
+        white-space: normal;
+        line-height: 1.25;
+        font-size: 10.5px;
+        padding: 4px 10px;
       }
 
       .stage {
@@ -1350,6 +1381,10 @@
 
       .icon-btn span {
         display: none;
+      }
+
+      body.pseudo-fullscreen .icon-btn span {
+        display: inline;
       }
     }
   </style>
@@ -2034,6 +2069,7 @@
       if (reqFs) {
         try {
           await reqFs.call(el);
+          document.body.classList.add('pseudo-fullscreen');
           updateFullscreenBtn();
           return;
         } catch (_) {
