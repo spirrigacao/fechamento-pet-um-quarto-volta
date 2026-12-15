@@ -1478,7 +1478,7 @@
               Tampas e Envasadores de Bebidas Não Carbonatadas.
             </div>
           </div>
-          <div class="hero-render-card">
+          <div class="hero-render-card" id="heroBoomerangCard" style="cursor:zoom-in;" title="Toque para ampliar">
             <div style="position:relative;aspect-ratio:16/10;background:#1e242b;">
               <img id="heroImgA" src="assets/renders/conjunto_com_alca_iso.png" alt="Conjunto Híbrido PET com Alças" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.9s ease;opacity:1;">
               <img id="heroImgB" src="assets/renders/conjunto_sem_alca_iso.png" alt="Conjunto Híbrido PET sem Alças" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.9s ease;opacity:0;">
@@ -2444,6 +2444,17 @@
         heroBoomerangLabel.textContent = heroShowB ? 'Versão 2 — Sem Alças' : 'Versão 1 — Com Alças';
       }
     }, 3000);
+
+    const heroBoomerangCard = document.getElementById('heroBoomerangCard');
+    if (heroBoomerangCard) {
+      heroBoomerangCard.addEventListener('click', () => {
+        const activeImg = heroShowB ? heroImgB : heroImgA;
+        if (!activeImg) return;
+        imgLightboxSrc.src = activeImg.src;
+        imgLightboxCaption.textContent = `Sistema Híbrido 90° em PET — ${heroShowB ? 'Versão 2 — Sem Alças' : 'Versão 1 — Com Alças'}`;
+        imgLightbox.classList.add('active');
+      });
+    }
 
     // Initialize first slide state
     goToSlide(0);
