@@ -2406,6 +2406,7 @@
 
     document.querySelectorAll('.render-card').forEach((card) => {
       card.addEventListener('click', () => {
+        lightboxBoomerang = false;
         const img = card.querySelector('img');
         const title = card.querySelector('.render-card-title')?.textContent || '';
         const modelTitle = document.getElementById('renderGalleryTitle')?.textContent || '';
@@ -2417,6 +2418,7 @@
     });
 
     function closeLightbox() {
+      lightboxBoomerang = false;
       imgLightbox.classList.remove('active');
       imgLightboxSrc.src = '';
     }
@@ -2434,6 +2436,7 @@
     const heroImgB = document.getElementById('heroImgB');
     const heroBoomerangLabel = document.getElementById('heroBoomerangLabel');
     let heroShowB = false;
+    let lightboxBoomerang = false;
     setInterval(() => {
       heroShowB = !heroShowB;
       if (heroImgA && heroImgB) {
@@ -2443,11 +2446,17 @@
       if (heroBoomerangLabel) {
         heroBoomerangLabel.textContent = heroShowB ? 'Versão 2 — Sem Alças' : 'Versão 1 — Com Alças';
       }
+      if (lightboxBoomerang && imgLightbox.classList.contains('active')) {
+        const activeImg = heroShowB ? heroImgB : heroImgA;
+        if (activeImg) imgLightboxSrc.src = activeImg.src;
+        imgLightboxCaption.textContent = `Sistema Híbrido 90° em PET — ${heroShowB ? 'Versão 2 — Sem Alças' : 'Versão 1 — Com Alças'}`;
+      }
     }, 3000);
 
     const heroBoomerangCard = document.getElementById('heroBoomerangCard');
     if (heroBoomerangCard) {
       heroBoomerangCard.addEventListener('click', () => {
+        lightboxBoomerang = true;
         const activeImg = heroShowB ? heroImgB : heroImgA;
         if (!activeImg) return;
         imgLightboxSrc.src = activeImg.src;
