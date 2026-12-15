@@ -2081,8 +2081,14 @@
       updateFullscreenBtn();
     });
 
-    document.addEventListener('fullscreenchange', updateFullscreenBtn);
-    document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
+    function onNativeFsChange() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        document.body.classList.remove('pseudo-fullscreen');
+      }
+      updateFullscreenBtn();
+    }
+    document.addEventListener('fullscreenchange', onNativeFsChange);
+    document.addEventListener('webkitfullscreenchange', onNativeFsChange);
 
     // =========================================================================
     // 2. THREE.JS STL VIEWER
