@@ -15,6 +15,33 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-7L744TJRGK');
+
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var refCode = params.get('utm_campaign') || params.get('ref');
+        if (refCode) {
+          sessionStorage.setItem('ga_ref_code', refCode);
+          setTimeout(function() {
+            try {
+              var cleanUrl = window.location.pathname + window.location.hash;
+              window.history.replaceState({}, document.title, cleanUrl);
+            } catch (e) {}
+          }, 1500);
+        }
+      } catch (e) {}
+    })();
+
+    function trackGA(eventName, eventParams) {
+      try {
+        var payload = Object.assign({}, eventParams || {});
+        var refCode = sessionStorage.getItem('ga_ref_code');
+        if (refCode) payload.ref_code = refCode;
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, payload);
+        }
+      } catch (e) {}
+    }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1891,7 +1918,7 @@
               Responsável pela concepção integral do <strong>Sistema Híbrido Hélice-Batoque 1/4 de Volta (90°)</strong>, com patente depositada no INPI e disponível exclusivamente para licenciamento por royalties.
             </p>
             <div class="hero-actions" style="margin-bottom: 0;">
-              <a class="cta-btn" href="mailto:novopadraopet@gmail.com">
+              <a class="cta-btn" href="mailto:novopadraopet@gmail.com" onclick="trackGA('clique_contato_email', { destino: 'novopadraopet@gmail.com' })">
                 Enviar E-mail: novopadraopet@gmail.com
               </a>
             </div>
@@ -1986,6 +2013,11 @@
 
       btnPrev.disabled = target === 0;
       btnNext.disabled = target === slides.length - 1;
+
+      trackGA('slide_view', {
+        slide_number: target + 1,
+        slide_title: activeSlide.dataset.kicker || ('Slide ' + (target + 1))
+      });
 
       if (activeSlide.classList.contains('slide-3d')) {
         if (!viewerInitialized) {
